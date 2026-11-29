@@ -148,27 +148,35 @@ abstract class AbstractHttpBindingProtocol implements ProtocolInterface
             $payloadContentType = null;
         }
 
+        $payloadMember = $bindingInfo?->payloadSchema;
+        $hasPayload = $body instanceof StreamInterface
+            || $body !== ''
+            || (
+                $payloadMember !== null
+                && $input->getMemberValue($payloadMember) !== null
+            );
         if ($body instanceof StreamInterface || $body !== '') {
             $headers[self::HEADER_CONTENT_TYPE] ??= [
                 self::HEADER_CONTENT_TYPE,
                 [$payloadContentType ?? static::$defaultContentType]
             ];
+        }
 
-            if (!isset($headers[self::HEADER_CONTENT_LENGTH])) {
-                if (\is_string($body)) {
-                    $length = \strlen($body);
-                } elseif ($body instanceof RequestStreamInterface) {
-                    $length = $body->length();
-                } else {
-                    $length = $body->getSize();
-                }
+        // A request with a payload, even an empty one, states its length.
+        if ($hasPayload && !isset($headers[self::HEADER_CONTENT_LENGTH])) {
+            if (\is_string($body)) {
+                $length = \strlen($body);
+            } elseif ($body instanceof RequestStreamInterface) {
+                $length = $body->length();
+            } else {
+                $length = $body->getSize();
+            }
 
-                if ($length !== null) {
-                    $headers[self::HEADER_CONTENT_LENGTH] = [
-                        self::HEADER_CONTENT_LENGTH,
-                        [(string) $length]
-                    ];
-                }
+            if ($length !== null) {
+                $headers[self::HEADER_CONTENT_LENGTH] = [
+                    self::HEADER_CONTENT_LENGTH,
+                    [(string) $length]
+                ];
             }
         }
 
