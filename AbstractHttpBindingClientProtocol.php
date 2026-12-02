@@ -42,7 +42,7 @@ use Smithy\Protocol\Utils\{
  * for member-level binding routing. Subclasses provide the codec and
  * protocol-specific error deserializer.
  */
-abstract class AbstractHttpBindingProtocol implements ProtocolInterface
+abstract class AbstractHttpBindingClientProtocol implements ClientProtocolInterface
 {
     protected const HEADER_CONTENT_TYPE = 'content-type';
     protected const HEADER_CONTENT_LENGTH = 'content-length';

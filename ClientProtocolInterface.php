@@ -19,7 +19,8 @@ use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 
 /**
- * Contract for protocols that serialize operations to transport messages.
+ * Client-side protocol contract: serializes operations to transport messages
+ * and deserializes the responses.
  *
  * A protocol declares its message exchange so client configuration can
  * reject incompatible transports before execution.
@@ -30,7 +31,7 @@ use Smithy\Core\Shape\OperationInterface;
  * `new $class($service)`, so a protocol reads what it needs, such as the
  * service version or traits, from the service.
  */
-interface ProtocolInterface
+interface ClientProtocolInterface
 {
     /**
      * Return the Smithy protocol trait shape ID.

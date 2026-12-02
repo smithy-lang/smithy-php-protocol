@@ -19,7 +19,7 @@ use Smithy\Core\Shape\ServiceInterface;
 /**
  * Smithy `rpcv2Json` protocol.
  */
-final class RpcV2JsonProtocol extends AbstractRpcV2Protocol
+final class RpcV2JsonClientProtocol extends AbstractRpcV2ClientProtocol
 {
     public const ID = 'smithy.protocols#rpcv2Json';
 

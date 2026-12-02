@@ -19,10 +19,10 @@ use Smithy\Protocol\HttpErrorDeserializer;
  * Smithy `rpcv2Cbor` protocol.
  *
  * Uses the shared RPC v2 request/response framing from
- * {@see AbstractRpcV2Protocol} and plugs in the CBOR codec plus the wire
+ * {@see AbstractRpcV2ClientProtocol} and plugs in the CBOR codec plus the wire
  * identifiers required by the public Smithy specification.
  */
-class RpcV2CborProtocol extends AbstractRpcV2Protocol
+class RpcV2CborClientProtocol extends AbstractRpcV2ClientProtocol
 {
     public const ID = 'smithy.protocols#rpcv2Cbor';
 

@@ -11,7 +11,7 @@ composer require smithy/protocol
 
 ## Protocol Contract
 
-`ProtocolInterface` defines the request and response boundary:
+`ClientProtocolInterface` defines the request and response boundary:
 
 ```php
 $request = $protocol->serializeRequest(
@@ -42,7 +42,7 @@ schemas. Protocol implementations use codecs for body encoding.
 
 ## HTTP Bindings
 
-`AbstractHttpBindingProtocol` handles Smithy HTTP binding traits. It composes:
+`AbstractHttpBindingClientProtocol` handles Smithy HTTP binding traits. It composes:
 
 - `HttpBindingSerializer` for URI labels, queries, headers, payloads, and
   document bodies
@@ -55,37 +55,37 @@ Each request reads the precomputed binding routes.
 
 ## RPC v2 CBOR
 
-`RpcV2CborProtocol` implements the public `smithy.protocols#rpcv2Cbor`
+`RpcV2CborClientProtocol` implements the public `smithy.protocols#rpcv2Cbor`
 protocol using the CBOR codec.
 
 ```php
-use Smithy\Protocol\RpcV2\RpcV2CborProtocol;
+use Smithy\Protocol\RpcV2\RpcV2CborClientProtocol;
 
-$protocol = new RpcV2CborProtocol($service);
+$protocol = new RpcV2CborClientProtocol($service);
 ```
 
 Every protocol class takes the `ServiceInterface` it serves as its first
 constructor argument. A client config selects a protocol by class name and
-builds it from the service, so callers pass `RpcV2CborProtocol::class`
+builds it from the service, so callers pass `RpcV2CborClientProtocol::class`
 instead of building the protocol:
 
 ```php
 $config = new ClientConfig(
     transport: $transport,
     endpoint: $endpoint,
-    protocol: RpcV2CborProtocol::class
+    protocol: RpcV2CborClientProtocol::class
 );
 ```
 
 ## RPC v2 JSON
 
-`RpcV2JsonProtocol` implements the public `smithy.protocols#rpcv2Json`
+`RpcV2JsonClientProtocol` implements the public `smithy.protocols#rpcv2Json`
 protocol using the JSON codec.
 
 ```php
-use Smithy\Protocol\RpcV2\RpcV2JsonProtocol;
+use Smithy\Protocol\RpcV2\RpcV2JsonClientProtocol;
 
-$protocol = new RpcV2JsonProtocol($service);
+$protocol = new RpcV2JsonClientProtocol($service);
 ```
 
 ## Component Boundaries

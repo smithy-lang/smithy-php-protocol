@@ -27,7 +27,7 @@ use Smithy\Http\Message\{
 };
 use Smithy\Protocol\Exception\ProtocolException;
 use Smithy\Protocol\HttpErrorDeserializer;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\ClientProtocolInterface;
 use Smithy\Protocol\Utils\{
     ComponentUri,
     ServiceEndpoint
@@ -48,7 +48,7 @@ use Smithy\Protocol\Utils\{
  * That keeps repeated calls on a long-lived client down to codec work,
  * endpoint stitching, and a handful of header assignments.
  */
-abstract class AbstractRpcV2Protocol implements ProtocolInterface
+abstract class AbstractRpcV2ClientProtocol implements ClientProtocolInterface
 {
     protected const HEADER_ACCEPT = 'accept';
     protected const HEADER_CONTENT_TYPE = 'content-type';
