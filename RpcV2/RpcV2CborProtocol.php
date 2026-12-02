@@ -12,6 +12,8 @@ namespace Smithy\Protocol\RpcV2;
 use Smithy\Codec\Cbor\CborCodec;
 use Smithy\Codec\Cbor\CborCodecSettings;
 use Smithy\Core\Serde\TimestampFormat;
+use Smithy\Core\Shape\ServiceInterface;
+use Smithy\Protocol\HttpErrorDeserializer;
 
 /**
  * Smithy `rpcv2Cbor` protocol.
@@ -20,7 +22,7 @@ use Smithy\Core\Serde\TimestampFormat;
  * {@see AbstractRpcV2Protocol} and plugs in the CBOR codec plus the wire
  * identifiers required by the public Smithy specification.
  */
-final class RpcV2CborProtocol extends AbstractRpcV2Protocol
+class RpcV2CborProtocol extends AbstractRpcV2Protocol
 {
     public const ID = 'smithy.protocols#rpcv2Cbor';
 
@@ -34,19 +36,38 @@ final class RpcV2CborProtocol extends AbstractRpcV2Protocol
     protected static string $mediaType = 'application/cbor';
 
     /**
-     * Create an RPC v2 CBOR protocol.
+     * Create an RPC v2 CBOR protocol for `$service`.
+     *
+     * @param HttpErrorDeserializer|null $errorDeserializer Replaces the
+     *     default {@see RpcV2ErrorDeserializer}. Build it with
+     *     {@see createCodec()} so it reads the same CBOR settings.
      */
-    public function __construct()
+    public function __construct(
+        protected readonly ServiceInterface $service,
+        ?HttpErrorDeserializer $errorDeserializer = null
+    )
     {
-        $codec = new CborCodec(new CborCodecSettings(
-            defaultTimestampFormat: TimestampFormat::EpochSeconds,
-            honorTimestampFormatTrait: false
-        ));
+        $codec = static::createCodec();
 
         parent::__construct(
             $codec,
-            new RpcV2ErrorDeserializer($codec, static::$protocolHeaderValue)
+            $errorDeserializer
+                ?? new RpcV2ErrorDeserializer(
+                    $codec,
+                    static::$protocolHeaderValue
+                )
         );
+    }
+
+    /**
+     * Create the CBOR codec this protocol serializes with.
+     */
+    protected static function createCodec(): CborCodec
+    {
+        return new CborCodec(new CborCodecSettings(
+            defaultTimestampFormat: TimestampFormat::EpochSeconds,
+            honorTimestampFormatTrait: false
+        ));
     }
 
     /**

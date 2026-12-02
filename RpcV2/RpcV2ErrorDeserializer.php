@@ -20,7 +20,7 @@ use Smithy\Protocol\HttpErrorDeserializer;
 /**
  * Deserialize Smithy RPC v2 error responses.
  */
-final class RpcV2ErrorDeserializer extends HttpErrorDeserializer
+class RpcV2ErrorDeserializer extends HttpErrorDeserializer
 {
     private static ?Schema $envelopeSchema = null;
 

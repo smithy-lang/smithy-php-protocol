@@ -14,6 +14,7 @@ use Smithy\Codec\Json\{
     JsonCodecSettings
 };
 use Smithy\Core\Serde\TimestampFormat;
+use Smithy\Core\Shape\ServiceInterface;
 
 /**
  * Smithy `rpcv2Json` protocol.
@@ -33,9 +34,9 @@ final class RpcV2JsonProtocol extends AbstractRpcV2Protocol
     protected static string $mediaType = 'application/json';
 
     /**
-     * Create an RPC v2 JSON protocol.
+     * Create an RPC v2 JSON protocol for `$service`.
      */
-    public function __construct()
+    public function __construct(protected readonly ServiceInterface $service)
     {
         $codec = new JsonCodec(new JsonCodecSettings(
             defaultTimestampFormat: TimestampFormat::EpochSeconds,

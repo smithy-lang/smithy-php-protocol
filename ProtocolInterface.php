@@ -23,6 +23,12 @@ use Smithy\Core\Shape\OperationInterface;
  *
  * A protocol declares its message exchange so client configuration can
  * reject incompatible transports before execution.
+ *
+ * Every protocol class declares a public `ID` constant holding its protocol
+ * shape ID, and its constructor takes the `ServiceInterface` it serves as the
+ * first argument. The client builds registered protocols with
+ * `new $class($service)`, so a protocol reads what it needs, such as the
+ * service version or traits, from the service.
  */
 interface ProtocolInterface
 {

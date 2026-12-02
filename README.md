@@ -61,7 +61,20 @@ protocol using the CBOR codec.
 ```php
 use Smithy\Protocol\RpcV2\RpcV2CborProtocol;
 
-$protocol = new RpcV2CborProtocol();
+$protocol = new RpcV2CborProtocol($service);
+```
+
+Every protocol class takes the `ServiceInterface` it serves as its first
+constructor argument. A client config selects a protocol by class name and
+builds it from the service, so callers pass `RpcV2CborProtocol::class`
+instead of building the protocol:
+
+```php
+$config = new ClientConfig(
+    transport: $transport,
+    endpoint: $endpoint,
+    protocol: RpcV2CborProtocol::class
+);
 ```
 
 ## RPC v2 JSON
@@ -72,7 +85,7 @@ protocol using the JSON codec.
 ```php
 use Smithy\Protocol\RpcV2\RpcV2JsonProtocol;
 
-$protocol = new RpcV2JsonProtocol();
+$protocol = new RpcV2JsonProtocol($service);
 ```
 
 ## Component Boundaries
