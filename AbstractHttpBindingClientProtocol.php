@@ -53,6 +53,12 @@ abstract class AbstractHttpBindingClientProtocol implements ClientProtocolInterf
     protected static string $defaultContentType;
 
     /**
+     * @var bool Whether an unset structure payload is sent as an empty
+     *     structure (true) or as no body (false).
+     */
+    protected static bool $serializeUnsetStructurePayload = true;
+
+    /**
      * Per-operation request-side runtime cache.
      *
      * Tuple layout:
@@ -128,7 +134,8 @@ abstract class AbstractHttpBindingClientProtocol implements ClientProtocolInterf
             $serializer = new HttpBindingSerializer(
                 $this->codec,
                 $bindingInfo,
-                $this->settings
+                $this->settings,
+                static::$serializeUnsetStructurePayload
             );
             $input->serializeMembers($serializer);
             $path = $serializer->serializePath($pathSegments, $defaultPath);

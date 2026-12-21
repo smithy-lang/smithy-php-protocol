@@ -89,11 +89,15 @@ final class HttpBindingSerializer implements ShapeSerializerInterface
 
     /**
      * Create an HTTP binding serializer.
+     *
+     * When `$serializeUnsetStructurePayload` is false, an unset structure
+     * `@httpPayload` member produces no body instead of an empty structure.
      */
     public function __construct(
         private readonly AbstractCodec $codec,
         private readonly HttpStructBindingExtension $bindingInfo,
-        private readonly ProtocolSettings $settings = new ProtocolSettings()
+        private readonly ProtocolSettings $settings = new ProtocolSettings(),
+        private readonly bool $serializeUnsetStructurePayload = true
     )
     {
         $this->writeInfo = $bindingInfo->writeInfo;
@@ -626,6 +630,10 @@ final class HttpBindingSerializer implements ShapeSerializerInterface
         }
 
         if ($payloadSchema?->type === ShapeType::Structure->value) {
+            if (!$this->serializeUnsetStructurePayload) {
+                return '';
+            }
+
             $serializer = $this->codec->createSerializer();
             $serializer->beginStruct($payloadSchema, 0);
             $serializer->endStruct();
